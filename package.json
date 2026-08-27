@@ -1,0 +1,19 @@
+{
+  "name": "carbonbudget-action",
+  "version": "0.1.0",
+  "description": "Enforce transparent frontend transfer and carbon-estimate budgets in CI",
+  "type": "module",
+  "bin": {
+    "carbonbudget": "src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "smoke": "node src/cli.mjs examples/dist --budget examples/carbonbudget.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["sustainability", "performance-budget", "carbon", "github-actions", "frontend"],
+  "license": "MIT"
+}
+

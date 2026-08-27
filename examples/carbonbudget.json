@@ -1,0 +1,12 @@
+{
+  "maxRawBytes": 200000,
+  "maxGzipBytes": 100000,
+  "gramsPerGigabyteTransferred": 350,
+  "maxEstimatedGramsPerVisit": 0.04,
+  "categories": {
+    "script": {"maxGzipBytes": 50000, "maxFiles": 5},
+    "image": {"maxRawBytes": 100000, "maxFiles": 10},
+    "font": {"maxFiles": 2}
+  }
+}
+

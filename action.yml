@@ -1,0 +1,24 @@
+name: CarbonBudget Action
+description: 프런트엔드 파일과 전송 배출 추정 예산을 CI에서 적용합니다
+inputs:
+  directory:
+    description: 빌드된 프런트엔드 폴더
+    required: true
+  budget:
+    description: 예산 JSON 파일
+    required: true
+outputs:
+  report:
+    description: 생성된 JSON 보고서 경로
+    value: carbonbudget-report.json
+  summary:
+    description: 생성된 Markdown 요약 경로
+    value: carbonbudget-summary.md
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: node "$GITHUB_ACTION_PATH/src/cli.mjs" "${{ inputs.directory }}" --budget "${{ inputs.budget }}" --output carbonbudget-report.json --markdown carbonbudget-summary.md
+    - if: always()
+      shell: bash
+      run: test -f carbonbudget-summary.md && cat carbonbudget-summary.md >> "$GITHUB_STEP_SUMMARY" || true
