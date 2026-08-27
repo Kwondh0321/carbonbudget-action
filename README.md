@@ -1,19 +1,23 @@
 # CarbonBudget Action
 
+한국어 | [English](README.en.md)
+
 CarbonBudget는 프런트엔드 파일의 원본·gzip 크기를 측정하고 스크립트·스타일·이미지·폰트·문서별 예산을 CI에서 적용합니다. 전송 탄소 추정치는 예산 파일에 사용자가 직접 지정한 `gramsPerGigabyteTransferred` 값으로만 계산합니다.
 
 ## 사용
 
 ```bash
-npm install
-node src/cli.mjs examples/dist \
+git clone https://github.com/Kwondh0321/carbonbudget-action.git
+cd carbonbudget-action
+npm ci
+node src/cli.mjs examples/site \
   --budget examples/carbonbudget.json \
   --output carbonbudget-report.json \
   --markdown carbonbudget-summary.md
 ```
 
 ```yaml
-- uses: Kwondh0321/carbonbudget-action@main
+- uses: Kwondh0321/carbonbudget-action@v0.1.0
   with:
     directory: dist
     budget: carbonbudget.json
@@ -26,6 +30,7 @@ node src/cli.mjs examples/dist \
 ## 개발
 
 ```bash
+npm run check
 npm test
 npm run smoke
 ```
@@ -33,4 +38,3 @@ npm run smoke
 ## 라이선스
 
 MIT
-

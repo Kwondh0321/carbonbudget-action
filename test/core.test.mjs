@@ -27,4 +27,6 @@ test('evaluates total and category budgets', async () => {
 test('passes within budget', () => {
   const report = { totals: { rawBytes: 100, gzipBytes: 50, estimatedTransferGrams: 0 }, categories: {}, assumptions: { gramsPerGigabyteTransferred: 0 } };
   assert.equal(evaluateBudget(report, { maxGzipBytes: 60 }).passed, true);
+  assert.throws(() => evaluateBudget(report, { maxGzipBytes: -1 }), /non-negative/);
+  assert.throws(() => evaluateBudget(report, { categories: { script: null } }), /must be an object/);
 });

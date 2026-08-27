@@ -1,5 +1,5 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
-import { extname, relative } from 'node:path';
+import { extname, join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const categoryByExtension = {
@@ -14,7 +14,7 @@ async function filesBelow(root) {
   const result = [];
   for (const entry of await readdir(root, { withFileTypes: true })) {
     if (entry.name.startsWith('.')) continue;
-    const path = `${root}/${entry.name}`;
+    const path = join(root, entry.name);
     if (entry.isDirectory()) result.push(...await filesBelow(path));
     else if (entry.isFile()) result.push(path);
   }
@@ -53,6 +53,18 @@ export async function measureDirectory(root, gramsPerGb = 0) {
 }
 
 export function evaluateBudget(report, budget) {
+  if (!budget || typeof budget !== 'object' || Array.isArray(budget)) throw new TypeError('budget must be a JSON object');
+  const validateLimit = (value, name) => {
+    if (value !== undefined && (typeof value !== 'number' || !Number.isFinite(value) || value < 0)) {
+      throw new TypeError(`${name} must be a non-negative number`);
+    }
+  };
+  validateLimit(budget.maxRawBytes, 'maxRawBytes');
+  validateLimit(budget.maxGzipBytes, 'maxGzipBytes');
+  validateLimit(budget.maxEstimatedGramsPerVisit, 'maxEstimatedGramsPerVisit');
+  if (budget.categories !== undefined && (!budget.categories || typeof budget.categories !== 'object' || Array.isArray(budget.categories))) {
+    throw new TypeError('categories must be an object');
+  }
   const violations = [];
   const compare = (actual, maximum, metric, scope = 'total') => {
     if (typeof maximum === 'number' && actual > maximum) violations.push({ scope, metric, actual, maximum, over: actual - maximum });
@@ -61,6 +73,10 @@ export function evaluateBudget(report, budget) {
   compare(report.totals.gzipBytes, budget.maxGzipBytes, 'gzipBytes');
   compare(report.totals.estimatedTransferGrams, budget.maxEstimatedGramsPerVisit, 'estimatedTransferGrams');
   for (const [category, limits] of Object.entries(budget.categories ?? {})) {
+    if (!limits || typeof limits !== 'object' || Array.isArray(limits)) throw new TypeError(`categories.${category} must be an object`);
+    validateLimit(limits.maxRawBytes, `categories.${category}.maxRawBytes`);
+    validateLimit(limits.maxGzipBytes, `categories.${category}.maxGzipBytes`);
+    validateLimit(limits.maxFiles, `categories.${category}.maxFiles`);
     const actual = report.categories[category] ?? { rawBytes: 0, gzipBytes: 0, files: 0 };
     compare(actual.rawBytes, limits.maxRawBytes, 'rawBytes', category);
     compare(actual.gzipBytes, limits.maxGzipBytes, 'gzipBytes', category);

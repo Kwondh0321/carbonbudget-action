@@ -2,18 +2,24 @@
   "name": "carbonbudget-action",
   "version": "0.1.0",
   "description": "Enforce transparent frontend transfer and carbon-estimate budgets in CI",
+  "author": "Kwondh0321",
   "type": "module",
+  "exports": "./src/core.mjs",
+  "files": ["src", "action.yml", "examples/carbonbudget.json", "README.md", "README.en.md", "LICENSE"],
   "bin": {
     "carbonbudget": "src/cli.mjs"
   },
   "scripts": {
+    "check": "node --check src/cli.mjs && node --check src/core.mjs",
     "test": "node --test",
-    "smoke": "node src/cli.mjs examples/dist --budget examples/carbonbudget.json"
+    "smoke": "node src/cli.mjs examples/site --budget examples/carbonbudget.json"
   },
   "engines": {
     "node": ">=20"
   },
   "keywords": ["sustainability", "performance-budget", "carbon", "github-actions", "frontend"],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Kwondh0321/carbonbudget-action.git" },
+  "bugs": { "url": "https://github.com/Kwondh0321/carbonbudget-action/issues" },
+  "homepage": "https://github.com/Kwondh0321/carbonbudget-action#readme"
 }
-
