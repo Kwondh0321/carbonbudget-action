@@ -1,6 +1,6 @@
 # CarbonBudget Action
 
-한국어 | [English](README.en.md)
+한국어 | [English](README.en.md) | [변경 기록 / Changelog](CHANGELOG.md)
 
 CarbonBudget는 프런트엔드 파일의 원본·gzip 크기를 측정하고 스크립트·스타일·이미지·폰트·문서별 예산을 CI에서 적용합니다. 전송 탄소 추정치는 예산 파일에 사용자가 직접 지정한 `gramsPerGigabyteTransferred` 값으로만 계산합니다.
 

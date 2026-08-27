@@ -1,6 +1,6 @@
 # CarbonBudget Action
 
-[한국어](README.md) | English
+[한국어](README.md) | English | [Changelog / 변경 기록](CHANGELOG.md)
 
 CarbonBudget measures raw and gzip sizes for frontend files and enforces total and category budgets in CI. It estimates transfer emissions only when the budget file explicitly supplies `gramsPerGigabyteTransferred`.
 
